@@ -148,7 +148,7 @@
 
   // Smart_Setup TV is added automatically; keep its display name current for existing installs.
   (function seedPlugins() {
-    var SEED = [{ url: 'https://fikus-sup4ik.github.io/sinia_knopka.io/blue_button', status: 1, name: 'Smart_Setup TV', author: '@fikus-sup4ik' }];
+    var SEED = [{ url: 'https://smartsetup1.github.io/sinia_knopka.io/blue_button', status: 1, name: 'Smart_Setup TV', author: '@fikus-sup4ik' }];
     try {
       var list = JSON.parse(localStorage.getItem('plugins') || '[]');
       if (!Array.isArray(list)) list = [];
