@@ -775,15 +775,15 @@
 
   /* ------------------------------------------------------------ support the author */
 
-  var SUPPORT_URL = 'https://send.monobank.ua/7svuxTzQsS';
+  var SUPPORT_URL = 'https://send.monobank.ua/jar/PAtRZcunK';
   var ICON_HEART = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></svg>';
 
   function openSupport() {
     var back = Lampa.Controller.enabled().name;
     var html = $('<div class="neo-support">' +
-      '<div class="neo-support__by">При підтримці andrprod</div>' +
+      '<div class="neo-support__by">При підтримці Smart_Setup Vision</div>' +
       '<img class="neo-support__qr" src="neo/support_qr.png" alt="QR">' +
-      '<div class="neo-support__text">Наведіть камеру телефона на QR-код, щоб підтримати автора Зоря ТВ</div>' +
+      '<div class="neo-support__text">Наведіть камеру телефона на QR-код, щоб підтримати Smart_Setup Vision</div>' +
       '<div class="neo-support__url">' + SUPPORT_URL.replace('https://', '') + '</div>' +
       '<div class="simple-button selector neo-support__close">Закрити</div>' +
       '</div>');
