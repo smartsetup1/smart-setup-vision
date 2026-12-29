@@ -149,20 +149,33 @@
   // Smart_Setup Vision is added automatically; keep its display name current for existing installs.
   (function seedPlugins() {
     var SEED = [{ url: 'https://smartsetup1.github.io/sinia_knopka.io/blue_button', status: 1, name: 'Smart_Setup Vision', author: '@fikus-sup4ik' }];
+    var LEGACY_URL = 'https://fikus-sup4ik.github.io/sinia_knopka.io/blue_button';
     try {
       var list = JSON.parse(localStorage.getItem('plugins') || '[]');
       if (!Array.isArray(list)) list = [];
       SEED.forEach(function (p) {
-        var i = list.findIndex(function (a) { return (typeof a === 'string' ? a : a && a.url) === p.url; });
-        if (i < 0) list.push(p);
-        else if (typeof list[i] === 'string') list[i] = p;
-        else if (list[i] && typeof list[i] === 'object') {
-          list[i].name = p.name;
-          list[i].author = p.author;
+        function urlOf(a) { return typeof a === 'string' ? a : a && a.url; }
+        var oldIndex = list.findIndex(function (a) { return urlOf(a) === LEGACY_URL; });
+        var newIndex = list.findIndex(function (a) { return urlOf(a) === p.url; });
+        if (oldIndex >= 0 && newIndex < 0) {
+          if (list[oldIndex] && typeof list[oldIndex] === 'object') {
+            list[oldIndex].url = p.url;
+            list[oldIndex].name = p.name;
+            list[oldIndex].author = p.author;
+          } else list[oldIndex] = p;
+        } else if (oldIndex >= 0 && newIndex >= 0) {
+          list = list.filter(function (a) { return urlOf(a) !== LEGACY_URL; });
+        }
+        newIndex = list.findIndex(function (a) { return urlOf(a) === p.url; });
+        if (newIndex < 0) list.push(p);
+        else if (typeof list[newIndex] === 'string') list[newIndex] = p;
+        else if (list[newIndex] && typeof list[newIndex] === 'object') {
+          list[newIndex].name = p.name;
+          list[newIndex].author = p.author;
         }
       });
       localStorage.setItem('plugins', JSON.stringify(list));
-      localStorage.setItem('neo_seeded_v2', '1');
+      localStorage.setItem('neo_seeded_v3', '1');
     } catch (e) {}
   })();
 
