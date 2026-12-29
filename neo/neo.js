@@ -1063,10 +1063,10 @@
     var items = Object.keys(CHOICES).map(function (name) {
       return { title: CHOICES[name][0], subtitle: choiceValues(name)[field(name)] || '', neo: name };
     });
-    items.push({ title: 'Все настройки Зоря ТВ', neo: 'settings' });
+    items.push({ title: 'Все настройки Smart_Setup Vision', neo: 'settings' });
     items.push({ title: 'Выйти из приложения', neo: 'exit' });
     Lampa.Select.show({
-      title: 'Зоря ТВ',
+      title: 'Smart_Setup Vision',
       items: items,
       onSelect: function (a) {
         if (a.neo === 'exit') {
@@ -2292,7 +2292,7 @@
 
   function addSettings() {
     var A = Lampa.SettingsApi;
-    A.addComponent({ component: 'neo', name: 'Зоря ТВ', icon: ICON_NEO });
+    A.addComponent({ component: 'neo', name: 'Smart_Setup Vision', icon: ICON_NEO });
 
     var accents = {};
     Object.keys(ACCENTS).forEach(function (k) { accents[k] = ACCENTS[k][2]; });
@@ -2594,7 +2594,7 @@
     if (head && !root.querySelector('.neo-ext-hint')) {
       var hint = document.createElement('div');
       hint.className = 'neo-ext-hint';
-      hint.textContent = 'OK на установленном плагине — включить, выключить, проверить или удалить. Ниже — магазин Зоря ТВ: OK — установить';
+      hint.textContent = 'OK на установленном плагине — включить, выключить, проверить или удалить. Ниже — магазин Smart_Setup Vision: OK — установить';
       head.parentNode.insertBefore(hint, head.nextSibling);
     }
   }
@@ -2634,12 +2634,12 @@
     parser: ['radar', '#ffb84d', 'Поиск раздач по трекерам'],
     server: ['server', '#4dabff', 'Адрес и настройки TorrServer'],
     tmdb: ['film', '#21d07a', 'Каталог фильмов, язык и прокси'],
-    plugins: ['puzzle', '#b18cff', 'Плагины и магазин Зоря ТВ'],
+    plugins: ['puzzle', '#b18cff', 'Плагины и магазин Smart_Setup Vision'],
     parental_control: ['lock', '#ff6b6b', 'PIN-код и ограничения'],
     data: ['database', '#5ec8f2', 'Кеш, память и очистка'],
     remote_configuration: ['cloud', '#9bd84a', 'Настроить с телефона или компьютера'],
     more: ['dots', '#9aa6b8', 'Остальные параметры'],
-    neo: ['zorya', '#ffcf70', 'Тема, фон и функции Зоря ТВ']
+    neo: ['zorya', '#ffcf70', 'Тема, фон и функции Smart_Setup Vision']
   };
 
   function decorateSettings(root) {

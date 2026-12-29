@@ -3,7 +3,7 @@
  "results": [
   {
    "hpu": "neo_fikus",
-   "title": "Плагины Зоря ТВ",
+   "title": "Плагины Smart_Setup Vision",
    "results": [
     {
      "name": "ABSOLUTE ACTORS",
@@ -32,7 +32,7 @@
     {
      "name": "Smart_Setup Vision",
      "link": "https://smartsetup1.github.io/sinia_knopka.io/blue_button",
-     "descr": "Синяя кнопка в карточке фильма. Ставится в Зоря ТВ сразу",
+     "descr": "Синяя кнопка в карточке фильма. Ставится в Smart_Setup Vision сразу",
      "author": "@fikus-sup4ik",
      "color": "#8b7cff",
      "icon_neo": "button"
