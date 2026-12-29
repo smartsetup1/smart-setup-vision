@@ -614,6 +614,7 @@ body.neo-rebuild .activity__loader { display: none !important; }
 .neo-support { text-align: center; padding: 0.5em 0 0.2em; }
 .neo-support__by { font-size: 1.1em; font-weight: 600; opacity: 0.85; margin-bottom: 0.8em; }
 .neo-support__qr { display: block; width: 15em; max-width: 80%; margin: 0 auto 0.9em; background: #fff; border-radius: 1.2em; padding: 0.6em; box-sizing: border-box; }
+@media (max-height: 760px) { .neo-support__by { margin-bottom: 0.4em; } .neo-support__qr { width: 12em; max-width: 70%; max-height: 34vh; object-fit: contain; margin-bottom: 0.45em; } .neo-support__url { margin-bottom: 0.35em; } }
 .neo-support__text { font-size: 1em; opacity: 0.8; line-height: 1.4; margin-bottom: 0.4em; }
 .neo-support__url { font-size: 0.95em; opacity: 0.6; margin-bottom: 1em; }
 .neo-support__close { display: inline-block; }
