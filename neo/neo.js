@@ -787,8 +787,15 @@
       '<div class="neo-support__url">' + SUPPORT_URL.replace('https://', '') + '</div>' +
       '<div class="simple-button selector neo-support__close">Закрити</div>' +
       '</div>');
-    var close = function () { Lampa.Modal.close(); Lampa.Controller.toggle(back === 'modal' ? 'content' : back); };
-    html.find('.neo-support__close').on('hover:enter', close);
+    var closed = false;
+    var close = function () {
+      if (closed) return;
+      closed = true;
+      Lampa.Modal.close();
+      Lampa.Controller.toggle(back === 'modal' ? 'content' : back);
+    };
+    // Keep remote/keyboard activation and also support a normal mobile tap.
+    html.find('.neo-support__close').on('hover:enter click', close);
     Lampa.Modal.open({ title: 'Підтримати автора', html: html, size: 'small', onBack: close });
   }
 
